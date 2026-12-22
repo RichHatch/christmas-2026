@@ -13,7 +13,7 @@
 @font-face{font-family:sport;src:url(barlow-condensed.woff2)}
 *{box-sizing:border-box}
 body{margin:0;background:#032c33;color:#fff9e8;text-align:center;font:16px Arial,sans-serif}
-button,a{color:inherit;cursor:pointer;touch-action:manipulation}
+button{color:inherit;cursor:pointer;touch-action:manipulation}
 button{border:none;background:none;font:inherit}
 #cover{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;background:#032c33;z-index:3;transition:transform 1s,opacity .7s}
 #cover:before{content:'';position:absolute;inset:-5%;background:url(winter.webp) center/cover;filter:blur(22px) brightness(.52)}
@@ -56,34 +56,28 @@ article img{width:21%;margin:0 2%}
 article:before,article:after{content:'';background:#342356;position:absolute;width:16px;height:16px;border-radius:50%;left:calc(78% - 9px);top:-8px}
 article:after{top:auto;bottom:-8px}
 .seating{font:bold 11px Arial;letter-spacing:1px;margin-top:8px;text-transform:uppercase}
-.note{font:italic clamp(18px,4.8vw,23px)/1.42 Georgia;max-width:490px;margin:24px auto 8px;text-wrap:balance}
-.sign{font:38px script;color:#ffb1d8}
+.sign{margin:24px auto 16px;font:36px/1.25 script;color:#ffb1d8}
 footer{font-size:11px;letter-spacing:1px;color:#c8bde4;margin:15px 0}
-iframe{border:0;width:min(100%,380px);height:214px;display:block;margin:10px auto;border-radius:10px}
-a{font-size:13px}
 @keyframes rise{from{opacity:0;transform:translateY(50px) rotate(-3deg)}}
 article{animation:rise .65s .5s backwards}article+article{animation-delay:.75s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<button id="cover" aria-label="Merry Christmas, Alexa. Tap to open your gift with music">
+<button id="cover" aria-label="Merry Christmas, Alexa. Tap to open your gift">
 <span class="scene"><span class="greeting"><span class="star">✦</span>Merry Christmas,<b>Alexa</b></span>
 <span class="tap"><span><svg width="21" height="21" fill="none" stroke="#ffdc94" stroke-width="1.5" viewBox="0 0 24 24"><path d="M2 7h20v5H2zM4 12v10h16V12M12 7v15M12 7C1 7 5 -4 12 7C19 -4 23 7 12 7Z"/></svg>Tap to open</span></span></span></button>
 <canvas aria-hidden="true"></canvas>
 <main hidden>
 <div class="wrap">
 <header>Unrivaled / Houston <button id="back">↺ &nbsp;Replay card</button></header>
-<div class="hero"><img src="paige.webp" alt="Paige Bueckers"><h1 tabindex="-1">You’re going<br>to <span>Houston!</span></h1><small>Two tickets, both yours</small></div>
+<div class="hero"><img src="paige.webp" alt="Paige Bueckers"><h1 tabindex="-1">Unrivaled<br><span>Houston</span></h1></div>
 <div class="date">Friday, February 12, 2027</div>
 <div class="venue">Toyota Center &nbsp;·&nbsp; Houston, TX</div>
 <section aria-label="Your tickets"></section>
-<p class="note">Alexa, you get to see Paige play in person! Take whoever you want, cheer your heart out for the Breeze, and call me afterward so I can hear all about it. I love you.</p>
-<div class="sign">Love, Rich</div>
+<p class="sign">To: Alexa<br>Love: Rich</p>
 <footer>Commemorative tickets · Not valid for entry</footer>
-<div id="music"></div>
-<a href="https://www.youtube.com/watch?v=OkC_oi0ksuw" target="_blank" rel="noopener">Play “Sirius” on YouTube ↗</a>
 </div></main>
 <script>
-const $=s=>document.querySelector(s),cover=$('#cover'),main=$('main'),music=$('#music');
+const $=s=>document.querySelector(s),cover=$('#cover'),main=$('main');
 for(const seat of [15,16]) $('section').insertAdjacentHTML('beforeend',`<article><img alt="Breeze Basketball Club" src="breeze.png"><div class="info"><strong>Unrivaled</strong><div>6:30 PM · Phantom vs <b>Breeze</b><br>8:00 PM · Vinyl vs Laces</div><aside class="seating">Sec 121 &nbsp; / &nbsp; Row 20</aside></div><div class="stub">Seat<b>${seat}</b></div></article>`);
 const c=$('canvas'),ctx=c.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let w,h,frame,particles;
@@ -108,11 +102,10 @@ function effect(snow){
 effect(true);
 cover.onclick=()=>{
  main.hidden=false;cover.inert=true;cover.classList.add('away');effect(false);
- music.innerHTML='<iframe title="Sirius by The Alan Parsons Project" allow="autoplay; encrypted-media" src="https://www.youtube-nocookie.com/embed/OkC_oi0ksuw?autoplay=1&playsinline=1" allowfullscreen></iframe>';
  $('h1').focus({preventScroll:true});
 };
 $('#back').onclick=()=>{
- music.replaceChildren();main.hidden=true;cover.inert=false;cover.classList.remove('away');cover.focus();effect(true)
+ main.hidden=true;cover.inert=false;cover.classList.remove('away');cover.focus();effect(true)
 };
 </script>
 </html>
