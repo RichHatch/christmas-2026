@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#032c33">
+<meta property="og:title" content="Merry Christmas, Alexa">
+<meta property="og:description" content="A little surprise from Rich">
+<meta property="og:image" content="https://richhatch.github.io/christmas-2026/winter.webp">
+<title>Merry Christmas, Alexa</title>
+<style>
+@font-face{font-family:script;src:url(great-vibes.woff2)}
+@font-face{font-family:sport;src:url(barlow-condensed.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#032c33;color:#fff9e8;text-align:center;font:16px Arial,sans-serif}
+button,a{color:inherit;cursor:pointer;touch-action:manipulation}
+button{border:none;background:none;font:inherit}
+#cover{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;background:#032c33;z-index:3;transition:transform 1s,opacity .7s}
+#cover:before{content:'';position:absolute;inset:-5%;background:url(winter.webp) center/cover;filter:blur(22px) brightness(.52)}
+.scene{position:absolute;inset:0;margin:auto;width:min(100%,104dvh);height:100%;background:#032c33 url(winter.webp) center/100% 100% no-repeat;box-shadow:0 0 60px #001b21}
+.greeting,.tap{position:absolute;left:0;width:100%;display:block;text-shadow:0 2px 12px #00242a}
+.greeting{top:21%;transform:translateY(-50%);font:normal min(8.9vw,8.8dvh)/1.15 Georgia,serif;letter-spacing:-.045em}
+.greeting b{display:block;font:normal min(15vw,14dvh)/1.15 script,cursive;color:#ffdc94;letter-spacing:0}
+.star{display:flex;align-items:center;justify-content:center;font:24px Georgia;color:#ffdc94;margin-bottom:1.4dvh;gap:12px}
+.star:before,.star:after{content:'';width:52px;height:1px;background:linear-gradient(90deg,transparent,#ffdc94)}
+.star:after{transform:rotate(180deg)}
+.tap{bottom:5%;display:flex;justify-content:center}
+.tap span{background:#032931ed;border:1px solid #efd69a;border-radius:40px;padding:15px 24px;display:flex;gap:12px;align-items:center;font:bold 11px Arial;letter-spacing:2.5px;text-transform:uppercase;box-shadow:0 4px 25px #04293270}
+#cover:hover .tap span{background:#10515a}
+@media(max-aspect-ratio: 9/10){
+.scene{background:linear-gradient(#032c33 1%,transparent 18% 78%,#032c33 99%) center 62%/100% 100% no-repeat,#032c33}
+.scene:before{content:'';position:absolute;inset:0;background:url(winter.webp) center/100% auto no-repeat;mask-image:linear-gradient(transparent calc(50% - 50vw),black calc(50% - 30vw) calc(50% + 32vw),transparent calc(50% + 50vw))}
+.greeting{top:21%;font-size:10.2vw}.greeting b{font-size:19vw}.tap{bottom:9%}
+}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:4}
+#cover.away{transform:scale(1.28);opacity:0;pointer-events:none}
+main{min-height:100svh;padding:24px 14px 40px;background:radial-gradient(ellipse at top,#633d83,transparent 65%),#211b46;color:white}
+.wrap{max-width:610px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;text-transform:uppercase;font:bold 10px Arial;letter-spacing:2px;color:#ffb9de}
+header button{min-height:42px;letter-spacing:1px;text-transform:uppercase;color:white}
+.hero{position:relative;isolation:isolate;text-align:left;overflow:hidden;padding:5% 0 4%;border-bottom:4px solid #fc6eae}
+.hero img{position:absolute;right:-7%;bottom:0;width:62%;z-index:-1}
+h1{font:italic normal clamp(40px,12.6vw,78px)/.9 sport;margin:0 0 10px;text-transform:uppercase;letter-spacing:-.03em}
+h1 span{color:#ff91c7}
+.hero small{font:bold clamp(9px,2.5vw,13px) Arial;letter-spacing:1.5px;text-transform:uppercase}
+.date{font:normal clamp(21px,6vw,32px) sport;text-transform:uppercase;margin:14px 0 2px}
+.venue{font-size:14px;color:#e1dbfb;margin-bottom:17px}
+article{background:#fbf8ff;color:#322856;display:flex;align-items:center;text-align:left;border-radius:13px;margin:12px 0;overflow:hidden;position:relative;box-shadow:0 8px 20px #170c362b}
+article img{width:21%;margin:0 2%}
+.info{width:53%;padding:13px 0}
+.info strong{font:normal clamp(22px,6vw,30px)/1 sport;text-transform:uppercase;display:block;margin-bottom:7px}
+.info div{font-size:clamp(11px,3vw,15px);line-height:1.55}
+.info b{color:#a72268}
+.stub{align-self:stretch;border-left:2px dashed #cdbada;width:22%;background:#ffe1f0;display:grid;align-content:center;text-align:center;font:bold 10px Arial;letter-spacing:2px;text-transform:uppercase}
+.stub b{font:normal 41px/1 sport;color:#a72268}
+article:before,article:after{content:'';background:#342356;position:absolute;width:16px;height:16px;border-radius:50%;left:calc(78% - 9px);top:-8px}
+article:after{top:auto;bottom:-8px}
+.seating{font:bold 11px Arial;letter-spacing:1px;margin-top:8px;text-transform:uppercase}
+.note{font:italic clamp(18px,4.8vw,23px)/1.42 Georgia;max-width:490px;margin:24px auto 8px;text-wrap:balance}
+.sign{font:38px script;color:#ffb1d8}
+footer{font-size:11px;letter-spacing:1px;color:#c8bde4;margin:15px 0}
+iframe{border:0;width:min(100%,380px);height:214px;display:block;margin:10px auto;border-radius:10px}
+a{font-size:13px}
+@keyframes rise{from{opacity:0;transform:translateY(50px) rotate(-3deg)}}
+article{animation:rise .65s .5s backwards}article+article{animation-delay:.75s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<button id="cover" aria-label="Merry Christmas, Alexa. Tap to open your gift with music">
+<span class="scene"><span class="greeting"><span class="star">✦</span>Merry Christmas,<b>Alexa</b></span>
+<span class="tap"><span><svg width="21" height="21" fill="none" stroke="#ffdc94" stroke-width="1.5" viewBox="0 0 24 24"><path d="M2 7h20v5H2zM4 12v10h16V12M12 7v15M12 7C1 7 5 -4 12 7C19 -4 23 7 12 7Z"/></svg>Tap to open</span></span></span></button>
+<canvas aria-hidden="true"></canvas>
+<main hidden>
+<div class="wrap">
+<header>Unrivaled / Houston <button id="back">↺ &nbsp;Replay card</button></header>
+<div class="hero"><img src="paige.webp" alt="Paige Bueckers"><h1 tabindex="-1">We’re going<br>to <span>Houston!</span></h1><small>Two tickets · One date night</small></div>
+<div class="date">Friday, February 12, 2027</div>
+<div class="venue">Toyota Center &nbsp;·&nbsp; Houston, TX</div>
+<section aria-label="Our tickets"></section>
+<p class="note">Alexa, I can’t wait to see Paige play. But when she hits her first three, I’ll be looking at you. I love that I get the seat next to yours.</p>
+<div class="sign">Love, Rich</div>
+<footer>Commemorative tickets · Not valid for entry</footer>
+<div id="music"></div>
+<a href="https://www.youtube.com/watch?v=OkC_oi0ksuw" target="_blank" rel="noopener">Play “Sirius” on YouTube ↗</a>
+</div></main>
+<script>
+const $=s=>document.querySelector(s),cover=$('#cover'),main=$('main'),music=$('#music');
+for(const seat of [15,16]) $('section').insertAdjacentHTML('beforeend',`<article><img alt="Breeze Basketball Club" src="breeze.png"><div class="info"><strong>Unrivaled</strong><div>6:30 PM · Phantom vs <b>Breeze</b><br>8:00 PM · Vinyl vs Laces</div><aside class="seating">Sec 121 &nbsp; / &nbsp; Row 20</aside></div><div class="stub">Seat<b>${seat}</b></div></article>`);
+const c=$('canvas'),ctx=c.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let w,h,frame,particles;
+function size(){w=c.width=innerWidth;h=c.height=innerHeight}
+size();addEventListener('resize',size);
+function effect(snow){
+ cancelAnimationFrame(frame);ctx.clearRect(0,0,w,h);
+ if(reduce.matches)return;
+ particles=Array.from({length:snow?105:64},()=>({x:Math.random()*w,y:Math.random()*h*(snow?1:-1),r:Math.random()*2+.6,color:['#ff7cbe','#fff','#ccb6ff','#ffd780'][Math.floor(Math.random()*4)]}));
+ let start=performance.now(),last=start;
+ function draw(now){
+ const dt=Math.min(45,now-last)/16;last=now;ctx.clearRect(0,0,w,h);
+ for(const p of particles){
+ p.y+=snow?p.r*dt*.35:(h/190+p.r)*dt;p.x+=Math.sin(now/900+p.r*4)*dt*(snow?.33:1.5);
+ if(snow&&p.y>h)p.y=0;
+ ctx.save();ctx.globalAlpha=snow?1:Math.max(0,1-(now-start)/2800);ctx.translate(p.x,p.y);ctx.fillStyle=snow?'#ffffffa0':p.color;
+ if(snow){ctx.beginPath();ctx.arc(0,0,p.r,0,7);ctx.fill()}else{ctx.rotate(p.r+now/180);ctx.fillRect(-3,-5,6,10)}
+ ctx.restore()}
+ if(snow||now-start<2800)frame=requestAnimationFrame(draw);else ctx.clearRect(0,0,w,h)
+ }frame=requestAnimationFrame(draw)
+}
+effect(true);
+cover.onclick=()=>{
+ main.hidden=false;cover.inert=true;cover.classList.add('away');effect(false);
+ music.innerHTML='<iframe title="Sirius by The Alan Parsons Project" allow="autoplay; encrypted-media" src="https://www.youtube-nocookie.com/embed/OkC_oi0ksuw?autoplay=1&playsinline=1" allowfullscreen></iframe>';
+ $('h1').focus({preventScroll:true});
+};
+$('#back').onclick=()=>{
+ music.replaceChildren();main.hidden=true;cover.inert=false;cover.classList.remove('away');cover.focus();effect(true)
+};
+</script>
+</html>
