@@ -4,10 +4,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#032c33">
-<meta property="og:title" content="Merry Christmas, Alexa">
+<meta property="og:title" content="Happy Winter Solstice, Alexa">
 <meta property="og:description" content="A little surprise from Rich">
 <meta property="og:image" content="https://richhatch.github.io/christmas-2026/winter.webp">
-<title>Merry Christmas, Alexa</title>
+<title>Happy Winter Solstice, Alexa</title>
 <style>
 @font-face{font-family:script;src:url(great-vibes.woff2)}
 @font-face{font-family:sport;src:url(barlow-condensed.woff2)}
@@ -19,7 +19,7 @@ button{border:none;background:none;font:inherit}
 #cover:before{content:'';position:absolute;inset:-5%;background:url(winter.webp) center/cover;filter:blur(22px) brightness(.52)}
 .scene{position:absolute;inset:0;margin:auto;width:min(100%,104dvh);height:100%;background:#032c33 url(winter.webp) center/100% 100% no-repeat;box-shadow:0 0 60px #001b21}
 .greeting,.tap{position:absolute;left:0;width:100%;display:block;text-shadow:0 2px 12px #00242a}
-.greeting{top:21%;transform:translateY(-50%);font:normal min(8.9vw,8.8dvh)/1.15 Georgia,serif;letter-spacing:-.045em}
+.greeting{top:21%;transform:translateY(-50%);font:normal min(7.2vw,7dvh)/1.15 Georgia,serif;letter-spacing:-.045em}
 .greeting b{display:block;font:normal min(15vw,14dvh)/1.15 script,cursive;color:#ffdc94;letter-spacing:0}
 .star{display:flex;align-items:center;justify-content:center;font:24px Georgia;color:#ffdc94;margin-bottom:1.4dvh;gap:12px}
 .star:before,.star:after{content:'';width:52px;height:1px;background:linear-gradient(90deg,transparent,#ffdc94)}
@@ -30,7 +30,7 @@ button{border:none;background:none;font:inherit}
 @media(max-aspect-ratio: 9/10){
 .scene{background:linear-gradient(#032c33 1%,transparent 18% 78%,#032c33 99%) center 62%/100% 100% no-repeat,#032c33}
 .scene:before{content:'';position:absolute;inset:0;background:url(winter.webp) center/100% auto no-repeat;mask-image:linear-gradient(transparent calc(50% - 50vw),black calc(50% - 30vw) calc(50% + 32vw),transparent calc(50% + 50vw))}
-.greeting{top:21%;font-size:10.2vw}.greeting b{font-size:19vw}.tap{bottom:9%}
+.greeting{top:21%;font-size:8.3vw}.greeting b{font-size:19vw}.tap{bottom:9%}
 }
 canvas{position:fixed;inset:0;pointer-events:none;z-index:4}
 #cover.away{transform:scale(1.28);opacity:0;pointer-events:none}
@@ -62,8 +62,8 @@ footer{font-size:11px;letter-spacing:1px;color:#c8bde4;margin:15px 0}
 article{animation:rise .65s .5s backwards}article+article{animation-delay:.75s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<button id="cover" aria-label="Merry Christmas, Alexa. Tap to open your gift">
-<span class="scene"><span class="greeting"><span class="star">✦</span>Merry Christmas,<b>Alexa</b></span>
+<button id="cover" aria-label="Happy Winter Solstice, Alexa. Tap to open your gift">
+<span class="scene"><span class="greeting"><span class="star">✦</span>Happy Winter Solstice,<b>Alexa</b></span>
 <span class="tap"><span><svg width="21" height="21" fill="none" stroke="#ffdc94" stroke-width="1.5" viewBox="0 0 24 24"><path d="M2 7h20v5H2zM4 12v10h16V12M12 7v15M12 7C1 7 5 -4 12 7C19 -4 23 7 12 7Z"/></svg>Tap to open</span></span></span></button>
 <canvas aria-hidden="true"></canvas>
 <main hidden>
